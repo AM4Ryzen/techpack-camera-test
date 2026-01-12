@@ -965,8 +965,6 @@ static int __cam_isp_ctx_handle_buf_done_in_activated_state(
 	return rc;
 }
 
-/* sony extension begin */
-#if 0
 static int __cam_isp_ctx_apply_req_offline(
 	struct cam_context *ctx, uint32_t next_state,
 	struct cam_isp_context *ctx_isp)
@@ -1057,6 +1055,8 @@ static int __cam_isp_ctx_offline_epoch_in_activated_state(
 	return 0;
 }
 
+/* sony extension begin */
+#if 0
 static int __cam_isp_ctx_reg_upd_in_epoch_bubble_state(
 	struct cam_isp_context *ctx_isp, void *evt_data)
 {

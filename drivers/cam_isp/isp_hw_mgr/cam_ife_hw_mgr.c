@@ -1476,8 +1476,13 @@ static int cam_ife_hw_mgr_acquire_csid_hw(
 	struct cam_ife_hw_mgr *ife_hw_mgr,
 	struct cam_csid_hw_reserve_resource_args  *csid_acquire,
 /* sony extension begin */
-	bool rdi_only, bool is_start_lower_idx)
-/* sony extension end */
+#if 1
+	bool is_start_lower_idx,
+	bool rdi_only)
+#else
+	bool is_start_lower_idx)
+#endif
+
 {
 	int i;
 	int rc = -1;
@@ -1560,9 +1565,6 @@ static int cam_ife_mgr_acquire_cid_res(
 	struct cam_csid_hw_reserve_resource_args  csid_acquire;
 	uint32_t acquired_cnt = 0;
 	struct cam_isp_out_port_generic_info *out_port = NULL;
-/* sony extension begin */
-	int idx = 0;
-/* sony extension end */
 
 	ife_hw_mgr = ife_ctx->hw_mgr;
 	*cid_res = NULL;
@@ -1643,11 +1645,21 @@ static int cam_ife_mgr_acquire_cid_res(
 	/* Acquire Left if not already acquired */
 	/* For dual IFE cases, start acquiring the lower idx first */
 	if (ife_ctx->is_fe_enabled || in_port->usage_type)
+#if 1
+		rc = cam_ife_hw_mgr_acquire_csid_hw(ife_hw_mgr,
+			&csid_acquire, true, rdi_only);
+#else
 		rc = cam_ife_hw_mgr_acquire_csid_hw(ife_hw_mgr,
 			&csid_acquire, true);
+#endif
 	else
+#if 1
+		rc = cam_ife_hw_mgr_acquire_csid_hw(ife_hw_mgr,
+			&csid_acquire, false, rdi_only);
+#else
 		rc = cam_ife_hw_mgr_acquire_csid_hw(ife_hw_mgr,
 			&csid_acquire, false);
+#endif
 
 	if (rc || !csid_acquire.node_res) {
 		CAM_ERR(CAM_ISP,
